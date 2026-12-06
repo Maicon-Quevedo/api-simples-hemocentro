@@ -88,7 +88,7 @@ def criar_bolsa():
 
     campos_obrigatorios = ['id', 'tipo_sanguineo', 'quantidade', 'volume_ml', 'volume_total_ml', 'local_armazenamento', 'status', 'temperatura']
     for campo in campos_obrigatorios:
-        if not dados.get(campo):
+        if dados.get(campo) is None:
             return jsonify({"mensagem": f"o campo '{campo}' é obrigatorio"}), 400
         
     campos_string = ['tipo_sanguineo', 'local_armazenamento', 'status']
@@ -232,16 +232,15 @@ def buscar_doador_tiposangue(tiposangue):
         })
     return jsonify(resposta), 200
 
-@app.delete('/doadores/id/<id>')
+@app.delete('/doadores/id/<int:id>')
 def deletar_doador(id):
     doadores = carregar('doadores.json')
-    id = int(id)
     
     for doador in doadores["doadores"]:
         if doador.get('id') == id:
             doadores["doadores"].remove(doador)
             salvar('doadores.json', doadores)
             return jsonify({"mensagem": "Doador deletado com sucesso!"}), 200
-        return jsonify({"mensagem": "Doador não encontrado"}), 404  
+    return jsonify({"mensagem": "Doador não encontrado"}), 404  
 
 app.run(debug=True)
