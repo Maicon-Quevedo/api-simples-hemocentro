@@ -22,7 +22,7 @@ def get_doadores_por_cpf(cpf):
             return jsonify(doador), 200
     return jsonify({"mensagem": "doador não encontrado"}), 404
 
-@app.get('/doadores/id/<id>') 
+@app.get('/doadores/id/<int:id>') 
 def get_doadores_por_id(id):
     doadores =carregar('doadores.json')
     id=int(id)
@@ -31,7 +31,7 @@ def get_doadores_por_id(id):
             return jsonify(doador), 200
     return jsonify({"mensagem": "doador não encontrado"}), 404
 
-@app.get('/bolsas/id/<id>')
+@app.get('/bolsas/id/<int:id>')
 def get_bolsas_por_id(id):
     bolsas =carregar('bolsas_sangues.json')
     id=int(id)
@@ -171,8 +171,8 @@ def criar_doador():
     campos_float = ['peso', 'altura']
     for campo in campos_float:
         verificar=dados.get(campo)
-        if not isinstance(verificar, float):
-            return jsonify({"mensagem": f"o campo '{campo}' é do tipo float"}), 400
+        if isinstance(verificar, bool) or not isinstance(verificar, (int, float)):
+            return jsonify({"mensagem": f"o campo '{campo}' deve ser um número"}), 400
 
     with open('doadores.json', 'r') as f:
         doadores = json.load(f)
